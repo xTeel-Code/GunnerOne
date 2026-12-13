@@ -160,9 +160,8 @@ impl Game {
                 }
             }
             GameState::GameOver => {
-                if is_key_pressed(KeyCode::R) {
-                    *self = Game::new();
-                    self.state = GameState::Playing;
+                if is_key_pressed(KeyCode::Enter) {
+                    self.state = GameState::Menu;
                 }
             }
         }
@@ -171,7 +170,7 @@ impl Game {
         if self.enemies.is_empty() {
             self.spawn_wave();
         }
-        let speed = 300.0;
+        let speed = self.player.speed;
         let dt = get_frame_time();
         self.shoot_timer -= dt;
         for enemy in self.enemies.iter_mut() {

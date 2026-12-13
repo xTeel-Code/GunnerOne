@@ -33,7 +33,7 @@ impl Progress {
         }
     }
     pub fn apply(&self, player: &mut Player) {
-        player.dmg = self.dmg_level as i32 * 2;
+        player.dmg = self.dmg_level as i32 * 2 + 4;
         player.max_hp += self.hp_level as i16 * 20;
         player.hp = player.max_hp;
         player.speed += self.speed_level as f32 * 30.0;
