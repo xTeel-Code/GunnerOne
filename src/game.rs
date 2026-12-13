@@ -168,10 +168,7 @@ impl Game {
         }
     }
     pub fn update_playing(&mut self) {
-        self.player.pos = self.player.pos.clamp(
-            vec2(20.0, 20.0),
-            vec2(screen_width() - 20.0, screen_height() - 20.0),
-        );
+
         if self.enemies.is_empty() {
             self.spawn_wave();
         }
@@ -203,6 +200,10 @@ impl Game {
         if is_key_down(KeyCode::A) { self.player.pos.x -= speed * dt; }
         if is_key_down(KeyCode::S) { self.player.pos.y += speed * dt; }
         if is_key_down(KeyCode::W) { self.player.pos.y -= speed * dt; }
+        self.player.pos = self.player.pos.clamp(
+            vec2(20.0, 20.0),
+            vec2(screen_width() - 20.0, screen_height() - 20.0),
+        );
         if is_key_pressed(KeyCode::Space) {
             let target = self.nearest_enemy().map(|e| e.pos);
             if let Some(target_pos) = target {
