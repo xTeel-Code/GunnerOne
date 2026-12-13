@@ -8,7 +8,7 @@ mod progress;
 use macroquad::prelude::*;
 use crate::game::Game;
 
-#[macroquad::main("My Game")]
+#[macroquad::main("GunnerOne")]
 async fn main() {
     rand::srand(macroquad::miniquad::date::now() as u64);
     let mut game = Game::new();

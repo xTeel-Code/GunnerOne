@@ -248,7 +248,7 @@ impl Game {
                 clear_background(DARKGRAY);
                 let p = &self.progress;
 
-                draw_centered("MY GAME", cy - 150.0, 80.0);
+                draw_centered("GunnerOne", cy - 150.0, 80.0);
                 draw_centered(&format!("Coins: {}", p.coins), cy - 90.0, 35.0);
 
                 let rows = [
@@ -279,9 +279,6 @@ impl Game {
                 draw_centered(&format!("Score: {}   Wave: {}", self.score, self.wave), cy + 20.0, 35.0);
                 draw_centered(&format!("+{} coins", self.last_reward), cy + 60.0, 35.0);
                 draw_centered("Press Enter to return to lobby", cy + 110.0, 30.0);
-                if is_key_pressed(KeyCode::Enter){
-                    self.state = GameState::Menu;
-                }
             }
 
         }
