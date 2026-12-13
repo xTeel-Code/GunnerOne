@@ -168,6 +168,10 @@ impl Game {
         }
     }
     pub fn update_playing(&mut self) {
+        self.player.pos = self.player.pos.clamp(
+            vec2(20.0, 20.0),
+            vec2(screen_width() - 20.0, screen_height() - 20.0),
+        );
         if self.enemies.is_empty() {
             self.spawn_wave();
         }

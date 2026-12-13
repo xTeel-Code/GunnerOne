@@ -4,7 +4,7 @@ use directories::ProjectDirs;
 use std::path::PathBuf;
 
 fn save_path() -> PathBuf {
-    match ProjectDirs::from("com", "YourName", "MyGame") {
+    match ProjectDirs::from("com", "xTeel-Code", "GunnerOne") {
         Some(dirs) => {
             let dir = dirs.data_dir();
             let _ = std::fs::create_dir_all(dir); // make the folder if it doesn't exist
