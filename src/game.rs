@@ -29,7 +29,7 @@ impl Game {
         // Spawn 2 enemies along the top of the screen
         let mut enemies = Vec::new();
         for i in 0..2 {
-            enemies.push(Enemy::new(format!("Enemy {}", i + 1), 30, 1, 2));
+            enemies.push(Enemy::new(format!("Enemy {}", i + 1), 30, 1, 2, center));
         }
 
         Self {
@@ -122,6 +122,7 @@ impl Game {
                 hp,
                 w as i32,
                 2,
+                self.player.pos
             );
             enemy.speed = speed;
             self.enemies.push(enemy);

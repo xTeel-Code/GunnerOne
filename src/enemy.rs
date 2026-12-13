@@ -13,14 +13,17 @@ pub struct Enemy {
 }
 
 impl Enemy {
-    pub fn new(name: String, hp: i16, lvl: i32, dmg: i32) -> Self {
-        let _rnd1 : f32 = macroquad::prelude::rand::gen_range(1.0, 3.0);
-        let min_distance:f32 = 65.0;
-        let pos = vec2(
-            macroquad::prelude::rand::gen_range(0.0, screen_width()) + min_distance,
-            macroquad::prelude::rand::gen_range(0.0, screen_height()) + min_distance,
-        );
-        Self { name, hp, lvl, dmg, pos, speed: 100.0}
+    pub fn new(name: String, hp: i16, lvl: i32, dmg: i32, player_pos: Vec2) -> Self {
+        let min_distance = 200.0;
+        let mut pos;
+        loop {
+            pos = vec2(
+                macroquad::prelude::rand::gen_range(0.0, screen_width()),
+                macroquad::prelude::rand::gen_range(0.0, screen_height()),
+            );
+            if pos.distance(player_pos) >= min_distance { break; }
+        }
+        Self { name, hp, lvl, dmg, pos, speed: 100.0 }
     }
     pub fn update(&mut self, player_pos: Vec2, dt: f32) {
         let direction = (player_pos - self.pos).normalize_or_zero();
